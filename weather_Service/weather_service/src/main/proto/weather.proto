@@ -1,0 +1,72 @@
+syntax = "proto3";
+
+package weather;
+
+option java_multiple_files = true;
+option java_package = "com.weather_service.proto";
+option java_outer_classname = "WeatherProto";
+
+// ----------- Weather Service -----------
+service WeatherService {
+  rpc GetRealTimeWeather(WeatherRequest) returns (WeatherResponse);
+}
+
+message WeatherRequest {
+  string zone = 1;
+}
+
+message WeatherResponse {
+  double temperature = 1;
+  bool isRaining = 2;
+  string summary = 3;
+  double humidity = 4;
+  double windSpeed = 5;
+}
+
+// ----------- Air Quality Service -----------
+service AirQualityService {
+  rpc GetAirQuality(AirQualityRequest) returns (AirQualityResponse);
+}
+
+message AirQualityRequest {
+  string zone = 1;
+}
+
+message AirQualityResponse {
+  int32 aqi = 1;
+  double no2 = 2;
+  double co2 = 3;
+  double o3 = 4;
+  string status = 5;
+}
+
+// ----------- Compare Service -----------
+service CompareService {
+  rpc CompareZones(CompareRequest) returns (CompareResponse);
+}
+
+message CompareRequest {
+  string zone1 = 1;
+  string zone2 = 2;
+}
+
+message CompareResponse {
+  string comparison = 1;
+}
+
+// ----------- Alert Service -----------
+service AlertService {
+  rpc GetAlerts(AlertRequest) returns (AlertResponse);
+}
+
+message AlertRequest {
+  string zone = 1;
+}
+
+message AlertResponse {
+  bool storm = 1;
+  bool flood = 2;
+  bool earthquake = 3;
+  bool fire = 4;
+  string alertMessage = 5;
+}

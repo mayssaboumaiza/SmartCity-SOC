@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  bank-service:
+    build: .
+    container_name: bank-service
+    ports:
+      - "8083:8080"   # 8081 sur l'hôte → 8080 dans le conteneur
+    networks:
+      - my-network    # utiliser le réseau existant
+
+networks:
+  my-network:
+    external: true

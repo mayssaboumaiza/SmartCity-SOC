@@ -1,0 +1,23 @@
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: mobility
+          uri: http://localhost:8082
+          predicates:
+            - Path=/mobility/**
+        - id: banking
+          uri: http://172.22.0.6:8080
+          predicates:
+            - Path=/bank/**
+        - id: cityinfo
+          uri: http://localhost:9080
+          predicates:
+            - Path=/cityinfo/**
+          filters:
+            - RewritePath=/cityinfo(?<segment>/?.*), /graphql
+
+        - id: weather
+          uri: http://172.22.0.5:8080
+          predicates:
+            - Path=/weather/**

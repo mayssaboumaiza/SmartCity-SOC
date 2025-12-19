@@ -1,0 +1,92 @@
+type Query {
+    announcements: [Announcement!]!
+    events: [Event!]!
+    places: [Place!]!
+    placeById(id: ID!): Place
+    publicServices: [PublicService!]!
+    reviewsByPlace(placeId: ID!): [Review!]!
+}
+
+type Mutation {
+    createAnnouncement(
+        title: String!,
+        message: String,
+        category: String
+    ): Announcement!
+    createEvent(
+        title: String!,
+        description: String,
+        startTime: String,
+        endTime: String,
+        placeId: ID!
+    ): Event!
+    createPlace(
+        name: String!,
+        category: String,
+        latitude: Float,
+        longitude: Float,
+        description: String,
+        openingHours: String
+    ): Place!
+    createPublicService(
+        name: String!,
+        type: String,
+        address: String,
+        phone: String,
+        description: String,
+        latitude: Float,
+        longitude: Float
+    ): PublicService!
+    addReview(
+        placeId: ID!,
+        authorName: String,
+        rating: Int!,
+        comment: String
+    ): Review!
+}
+
+type Announcement {
+    id: ID!
+    title: String!
+    message: String
+    category: String
+    publishedAt: String
+}
+
+type Event {
+    id: ID!
+    title: String!
+    description: String
+    startTime: String
+    endTime: String
+    place: Place
+}
+
+type Place {
+    id: ID!
+    name: String!
+    category: String
+    latitude: Float
+    longitude: Float
+    description: String
+    openingHours: String
+}
+
+type PublicService {
+    id: ID!
+    name: String!
+    type: String
+    address: String
+    phone: String
+    description: String
+    latitude: Float
+    longitude: Float
+}
+
+type Review {
+    id: ID!
+    authorName: String
+    rating: Int
+    comment: String
+    place: Place
+}

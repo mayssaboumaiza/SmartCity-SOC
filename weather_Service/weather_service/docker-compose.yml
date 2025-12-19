@@ -1,0 +1,11 @@
+services:
+  weather-service:
+    build: .
+    container_name: weather-service
+    ports:
+      - "8081:8080"   # HTTP Spring Boot
+      - "9091:9090"   # gRPC
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://host.docker.internal:3306/weatherdb?useSSL=false&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: 123456789
